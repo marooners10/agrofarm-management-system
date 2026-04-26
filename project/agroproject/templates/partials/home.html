@@ -1,0 +1,120 @@
+{% extends 'partials/base.html' %}
+{% block title %}Agro Farming Management System{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="bg-success text-white text-center py-5">
+    <div class="container">
+        <h1 class="display-5 fw-bold">Agro Farming Management System</h1>
+        <p class="lead mt-3">
+            Digital solution for managing agricultural products, orders, logistics,
+            and farm-based business operations.
+        </p>
+        <a href="{% url 'dashboard-order' %}" class="btn btn-light btn-lg mt-3">
+            Manage Orders
+        </a>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Core Agro Farming Features</h2>
+        <p class="text-muted">Designed to support farmers and agro-based businesses</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🌱 Crop & Product Management</h5>
+                    <p class="card-text">
+                        Manage agricultural products, seeds, fertilizers,
+                        and harvested crops efficiently.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">📦 Order Processing</h5>
+                    <p class="card-text">
+                        Create, update, and track customer orders from farm to market
+                        with automated workflows.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🚚 Logistics & Delivery</h5>
+                    <p class="card-text">
+                        Manage delivery locations, transport partners,
+                        and agricultural supply distribution.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AGRO TOPICS -->
+<section class="bg-white py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Agro Farming Focus Areas</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="border p-3 text-center rounded">
+                    <h6 class="fw-bold">🌾 Sustainable Farming</h6>
+                    <p class="small text-muted">
+                        Promote eco-friendly and sustainable agricultural practices.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="border p-3 text-center rounded">
+                    <h6 class="fw-bold">💧 Irrigation Planning</h6>
+                    <p class="small text-muted">
+                        Support efficient water management for crops.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="border p-3 text-center rounded">
+                    <h6 class="fw-bold">📊 Farm Analytics</h6>
+                    <p class="small text-muted">
+                        Analyze production trends, sales, and farm performance.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="border p-3 text-center rounded">
+                    <h6 class="fw-bold">👨‍🌾 Farmer Support</h6>
+                    <p class="small text-muted">
+                        Improve farmer coordination and digital record keeping.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-success text-white text-center py-3">
+    <p class="mb-0">
+        © 2026 Agro Farming Management System | 8th Semester Boys
+    </p>
+</footer>
+
+{% endblock %}

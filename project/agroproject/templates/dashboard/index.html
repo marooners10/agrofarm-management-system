@@ -1,0 +1,140 @@
+{% extends 'partials/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Home Page{% endblock %}
+
+{% block content %}
+
+{% if user.is_authenticated and user.is_staff and user.is_superuser %}
+{% include 'partials/topnav.html' %}
+
+<!-- Order Form -->
+<!-- <div class="container-fluid my-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-6 col-lg-7 col-md-9 col-sm-12">
+            <div class="card shadow-sm rounded">
+                <div class="card-header bg-info text-white">
+                    Create New Order
+                </div>
+
+                <div class="card-body bg-white p-4">
+                    <form method="POST">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-primary w-20 mt-2">
+                            Submit Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+
+<!-- Charts -->
+<div class="container my-5">
+    <div class="row">
+        <!-- Orders Pie Chart -->
+        <div class="col-md-6 mb-4">
+            <div class="bg-white p-3">
+                <canvas id="orderChart" width="400" height="300"></canvas>
+            </div>
+        </div>
+
+        <!-- Products Bar Chart -->
+        <div class="col-md-6 mb-4">
+            <div class="bg-white p-3">
+                <canvas id="productChart" width="400" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+// Parse JSON from Django context
+const orderLabels = JSON.parse('{{ order_labels|escapejs }}');
+const orderData = JSON.parse('{{ order_data|escapejs }}');
+const productLabels = JSON.parse('{{ product_labels|escapejs }}');
+const productData = JSON.parse('{{ product_data|escapejs }}');
+
+// Dark color palette
+const darkColors = [
+    '#1B263B', '#2C3E50', '#34495E', '#4A235A', '#6C3483', '#873600', 
+    '#784212', '#512E5F', '#117A65', '#196F3D', '#7B241C', '#78281F'
+];
+
+// Function to get color array dynamically for any number of items
+function getDarkColors(count) {
+    const colors = [];
+    for (let i = 0; i < count; i++) {
+        colors.push(darkColors[i % darkColors.length]);
+    }
+    return colors;
+}
+
+// ---------------- Orders Pie Chart ----------------
+const pieColors = getDarkColors(orderData.length);
+
+const orderCtx = document.getElementById('orderChart').getContext('2d');
+new Chart(orderCtx, {
+    type: 'pie',
+    data: {
+        labels: orderLabels,
+        datasets: [{
+            data: orderData,
+            backgroundColor: pieColors,
+            borderColor: pieColors.map(c => '#000'), // dark border for 3D effect
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        rotation: 1 * Math.PI, // rotate to simulate 3D tilt
+        animation: {
+            animateRotate: true,
+            animateScale: true
+        }
+    }
+});
+
+// ---------------- Products Bar Chart ----------------
+const barColors = getDarkColors(productData.length);
+
+const productCtx = document.getElementById('productChart').getContext('2d');
+new Chart(productCtx, {
+    type: 'bar',
+    data: {
+        labels: productLabels,
+        datasets: [{
+            label: 'Products',
+            data: productData,
+            backgroundColor: barColors.map(c => {
+                // simulate gradient dark 3D
+                const ctx = productCtx;
+                const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+                gradient.addColorStop(0, c);
+                gradient.addColorStop(1, '#000'); // darker bottom
+                return gradient;
+            }),
+            borderColor: barColors.map(c => '#000'),
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            yAxes: [{
+                ticks: { beginAtZero: true }
+            }]
+        }
+    }
+});
+</script>
+
+{% else %}
+{% include 'dashboard/staff_index.html' %}
+{% endif %}
+
+{% endblock %}
